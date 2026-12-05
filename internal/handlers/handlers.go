@@ -35,6 +35,7 @@ func (h *Handler) Upload(w http.ResponseWriter, r *http.Request) {
 	// Парсим multipart-форму. Аргумент- максимальный размер
 	//    в памяти (10 МБ); всё, что больше, будет писаться во временные файлы
 	if err := r.ParseMultipartForm(10 << 20); err != nil {
+		h.logger.Printf("parse form: %v", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

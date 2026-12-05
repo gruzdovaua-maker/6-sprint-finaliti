@@ -22,8 +22,8 @@ func New(logger *log.Logger) *Server {
 
 	// Создаём Handler с логгером и регистрируем два маршрута
 	h := handlers.New(logger)
-	mux.HandleFunc("/", h.Index)        // отдать форму
-	mux.HandleFunc("/upload", h.Upload) // принять файл и конвертировать
+	mux.HandleFunc("GET /{$}", h.Index)
+	mux.HandleFunc("POST /upload", h.Upload)
 
 	// Настраиваю http.Server по ТЗ
 	srv := &http.Server{
